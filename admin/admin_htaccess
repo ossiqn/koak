@@ -1,0 +1,26 @@
+<FilesMatch "\.db$">
+    Deny from all
+</FilesMatch>
+
+<Files "database.db">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "config.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+php_flag display_errors off
+
+# Sessions için güvenlik
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
